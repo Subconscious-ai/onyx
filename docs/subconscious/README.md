@@ -20,6 +20,7 @@ Use these sources before changing the fork:
 | Start an executive interview | `/app/executive` selects an accessible Burn agent and redirects to native chat. See [entry route](../../web/src/app/app/executive/page.tsx). |
 | Prepare and reopen a working brief | [Burn operations](burn2-operations.md#private-api-and-contracts), [native preparation API](../../backend/onyx/server/query_and_chat/burn2/api.py), and [browser preparation](../../web/src/lib/executive/hooks.ts). |
 | Retrieve accepted organization facts | [Workspace guidance](causl-workspace.md), with per-user Library OAuth and server-verified scope. |
+| Give chat users web search, research and scrapers | [Public research tools](public-research-tools.md): native Exa search and Firecrawl reader, plus Parallel, SerpAPI and Apify MCP servers on the default Assistant. |
 | Connect an external MCP client | [Standalone MCP server](../../backend/onyx/mcp_server/README.md). This bearer-token service is separate from Beca's Library OAuth connection. |
 
 The root README describes upstream Onyx. Upstream connectors and providers are not a fork-specific support or deployment claim.
