@@ -29,6 +29,13 @@ The MCP servers are public and attached to the default Assistant through
 `PATCH /api/admin/tool/status` (SerpAPI `extract`, `search_table`, `search_dashboard`;
 Apify `abort-actor-run`, `get-key-value-store-record`). The Executive Interview agent is unchanged.
 
+## Admin access (production)
+
+- Production `chat.subconscious.ai` runs the stock `onyxdotapp/onyx-backend` image (v5.1.2 on 2026-12-03) with a causl3.0 web image. Changes in this fork do not reach it until that deployment changes.
+- Admin rights come from membership in the seeded **Admin** user group, not the `role` column. On 2026-12-03 the only admin was a staging bot account; `avi@subconscious.ai` was added through Onyx's own `recompute_user_permissions__no_commit`.
+- Admin API keys need the Onyx Business plan (HTTP 402). For scripted admin work, mint a personal token from an admin session (`POST /api/user/pats` with `expiration_days: 1`) and revoke it when done.
+- Shell access to the host goes only through agent-dev with EC2 Instance Connect. Host details stay in private machine notes.
+
 ## Rules for changes
 
 - Prefer a native Onyx provider over an MCP tool that does the same job. Duplicate tools lower tool choice accuracy.
