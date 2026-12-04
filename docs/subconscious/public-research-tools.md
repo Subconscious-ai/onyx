@@ -22,7 +22,7 @@ and Oxygen keys, so one key can be revoked without breaking anything else.
 | Cited research | MCP server "Parallel Research", tool `web_research` | `https://mcp.parallel.ai/mcp?tools=web_research` (app "Onyx") | Admin token, shared |
 | Google results | MCP server "Google Search (SerpAPI)", tool `search` | `https://mcp.serpapi.com/mcp` | Admin token, shared (SerpAPI allows one key) |
 | Scrapers | MCP server "Apify Scrapers": Google Maps places, Amazon, TikTok, Instagram, YouTube, plus `get-actor-run` and `get-dataset-items` | `https://mcp.apify.com/?tools=<actors>` | Admin token, shared, no expiry |
-| Slides | Pending | Gamma `https://mcp.gamma.app/mcp` | Per-user OAuth after Gamma allowlists `https://chat.subconscious.ai/mcp/oauth/callback` |
+| Slides | Pending Gamma approval | Gamma `https://mcp.gamma.app/mcp` | Per-user OAuth, so each user's decks stay in their own Gamma account. Access requested 2026-12-03. On 2026-12-03 `https://auth.gamma.app/oauth/register` still returned `invalid_redirect_uri` for `https://chat.subconscious.ai/mcp/oauth/callback`. When registration succeeds, add the server with `auth_type` OAUTH, `auth_performer` PER_USER, and attach it to the default Assistant. |
 
 The MCP servers are public and attached to the default Assistant through
 `PATCH /api/admin/default-assistant/tools`. Unused server tools are disabled with
@@ -35,7 +35,7 @@ Apify `abort-actor-run`, `get-key-value-store-record`). The Executive Interview 
 - Restrict each MCP server with its `tools` URL parameter and attach only the needed tool IDs.
 - Never connect a tool that sends messages as Subconscious to a customer agent.
 - An active Firecrawl content provider without `base_url` fails every chat on the agent. Test a chat after any provider change.
-- Apify stores run results in the Subconscious account. That account allows anonymous storage access by ID; review before sensitive customer use.
+- Apify stores run results in the Subconscious account. That account allows anonymous storage access by ID. The owner chose on 2026-12-03 to leave this setting unchanged; revisit before customers send sensitive data.
 
 ## Verification (2026-12-03)
 
