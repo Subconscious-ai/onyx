@@ -136,11 +136,15 @@ jobs:
           file="$RUNNER_TEMP/claude-execution-output.json"
           if [[ -s "$file" ]]; then
             jq -rs '
-              [.. | objects | select(.type == "result" and .is_error) | .result, .errors] | tostring |
-              if test("401|authentication|invalid.*token|not logged in|unauthorized|expired"; "i") then "authentication"
-              elif test("429|quota|rate.?limit|usage limit|hit your limit"; "i") then "usage limit"
-              elif test("403|forbidden|permission denied"; "i") then "access denied"
+              [.[][] | if .type == "assistant" and .error then .error, .message.content
+               elif .type == "result" and .is_error then .result, .errors
+               elif .type == "rate_limit_event" and .rate_limit_info.status == "rejected" then "rate_limit"
+               else empty end] | tostring |
+              if test("401|authentication|invalid.*(token|key)|not logged in|/login|unauthorized|expired"; "i") then "authentication"
+              elif test("429|quota|rate.?limit|usage limit|hit your limit|too many requests"; "i") then "usage limit"
+              elif test("403|forbidden|permission.denied|not allowed"; "i") then "access denied"
               elif test("overloaded|service unavailable|529"; "i") then "service unavailable"
+              elif test("billing|credit balance"; "i") then "billing"
               elif test("model"; "i") then "model configuration"
               else "unclassified" end | "::error::Claude review failed (" + . + ")"
             ' "$file" 2>/dev/null
