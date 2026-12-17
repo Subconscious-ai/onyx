@@ -102,6 +102,7 @@ eyJwYXlsb2FkIjogeyJ2ZXJzaW9uIjogIjEuMCJ9fQ==
         assert result == "eyJwYXlsb2FkIjogeyJ2ZXJzaW9uIjogIjEuMCJ9fQ=="
 
 
+@patch("ee.onyx.server.license.api.claim_cooldown_is_active", new=lambda: False)
 class TestClaimLicenseBustsBillingCache:
     """The cached snapshot feeds the plan, period end and status the page
     renders, so a claim that leaves it cached shows the pre-change plan."""
@@ -153,6 +154,7 @@ class TestClaimLicenseBustsBillingCache:
         mock_invalidate.assert_not_called()
 
 
+@patch("ee.onyx.server.license.api.claim_cooldown_is_active", new=lambda: False)
 class TestClaimSurfacesWhyItFailed:
     """A rejected license and an absent one need different instructions.
     Collapsing them into one message points an admin whose license was refused

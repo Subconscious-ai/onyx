@@ -75,6 +75,15 @@ class TestManualLicensesAreNotReclaimed:
         mock_reclaim.assert_not_called()
 
 
+@pytest.fixture
+def free_reclaim_slot(monkeypatch: pytest.MonkeyPatch) -> None:
+    redis = MagicMock()
+    redis.get.return_value = None
+    redis.set.return_value = True
+    monkeypatch.setattr(f"{TASKS_MODULE}.get_redis_client", lambda: redis)
+
+
+@pytest.mark.usefixtures("free_reclaim_slot")
 class TestReclaimLicenseTask:
     @pytest.mark.parametrize(
         ("expires_delta", "should_reclaim"),
@@ -164,6 +173,7 @@ def test_reclaim_runs_only_when_something_asks_for_it() -> None:
     ]
 
 
+@pytest.mark.usefixtures("free_reclaim_slot")
 class TestTerminalAuthRejection:
     """The block lives in reclaim_license_from_control_plane so every entry
     point honors it. The task branches on the type it raises, not on a status
