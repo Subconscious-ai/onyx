@@ -7,7 +7,7 @@ This file provides guidance to AI agents when working with code in this reposito
 Read the [system map](https://github.com/Subconscious-ai/market-ontology/blob/main/SYSTEM.md) before any change that touches another repo. Data shapes come
 from `market-ontology`; UI tokens and copy come from `design-system`. A contract change is a
 version bump in the owner repo, then a re-pin PR here. With other agents working in parallel,
-claim the issue first (assign yourself, label `agent-wip`), work on your own branch
+claim the issue first with [`issue-claim`](https://github.com/Subconscious-ai/design-system/blob/main/agent-config/shared/WORKFLOW.md#claims), work on your own branch
 `agent/<agent>-<issue>`, and hand off with a PR that closes the issue. The [shared merge policy](https://github.com/Subconscious-ai/design-system/blob/main/agent-config/shared/BEHAVIOR.md#merge-policy) decides who merges.
 Check the whole system with `scripts/system-status.sh` in market-ontology.
 
