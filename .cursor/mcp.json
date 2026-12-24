@@ -6,9 +6,6 @@
         "@playwright/mcp"
       ]
     },
-    "Linear": {
-      "url": "https://mcp.linear.app/mcp"
-    },
     "Figma": {
       "url": "https://mcp.figma.com/mcp"
     }
